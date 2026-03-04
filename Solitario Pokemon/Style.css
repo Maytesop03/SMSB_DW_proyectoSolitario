@@ -137,15 +137,25 @@ button:active {
     text-shadow: 0 0  20px rgba(129, 15, 0, 0.8);
 }
 
-#fila-sup{
+/* Fila superior con mazo/descarte y pilas */
+#fila-superior{
     display: flex;
-    justify-content: center;
-    gap: 12px;
-    padding: 14px 10px 8px;
-
-    /*Esta linea permite que el elemento se ajuste a la pantalla si es muy pequeño*/
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 40px 8px;
     flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
 
+.seccion-izquierda{
+    display: flex;
+    gap: 12px;
+}
+
+.seccion-derecha{
+    display: flex;
+    gap: 12px;
 }
 
 .zona{
@@ -221,24 +231,28 @@ button:active {
 }
 
 /*Zona donde se hacen las pilas de cartas de la A al Rey*/
-.zona-pilas{
+.soltarEnPila{
     width: 78px;
     height: 108px;
     border: 2px dashed rgba(201, 80, 76, 0.4);
     border-radius: 7px;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
     position: relative;
     cursor: pointer;
+    background: rgba(0,0,0,0.2);
 }
 
 /*zona vacia para poner las cartas*/
-.zona-pilas .palo-sign{
-    font-size: 28px;
-    opacity: 0.25;
+.soltarEnPila .palo-signo{
+    font-size: 32px;
+    opacity: 0.35;
+    color: var(--titulo);
 }
 
 /*cuando ya haya una carta que ocupe todo el espacio asignado*/
-.zona-pilas .carta-arriba{
+.soltarEnPila .carta-arriba{
     width: 100%; height: 100%;
     border-radius: 7px;
     overflow: hidden;
@@ -248,10 +262,23 @@ button:active {
 
 }
 
-.zona-pilas .carta-funda img{
+.soltarEnPila .carta-funda img{
     width: 100%; height: 100%;
     object-fit: cover;
     border-radius: 6px;
+}
+
+.hueco-desc{
+    width: 78px;
+    height: 108px;
+    border: 2px dashed rgba(201, 80, 76, 0.4);
+    border-radius: 7px;
+    background: rgba(0,0,0,0.2);
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .descarte-vacio{
@@ -279,3 +306,11 @@ button:active {
     flex-shrink: 0;
 }
 
+.hueco-columna{
+    width: 78px;
+    height: 108px;
+    border: 2px dashed rgba(201, 80, 76, 0.3);
+    border-radius: 7px;
+    background: rgba(0,0,0,0.15);
+    cursor: pointer;
+}

@@ -19,43 +19,46 @@
         <h1>♠Solitario Pokemon♠</h1>
         <div class="controles-encabezado">
             <div class="caja-puntuacion">Puntos<span id="contadorValor">0</span></div>
-            <button onclick="deshacerMovimiento()">↩ Deshacer</button>
+            <button onclick="devMov()">↩ Deshacer</button>
             <button onclick="nuevaPartida()">Nueva Partida</button>
         </div>
     </header>
 
     <div id="mensaje"></div>
 
-    <!-- Fila superior: mazo y descarte -->
-    <div id="fila-sup">
-        <div class="zona">
-            <div id="mazo" onclick="robarCarta()"></div>
+    <!-- Fila superior completa: mazo/descarte a la izquierda y 4 pilas a la derecha -->
+    <div id="fila-superior">
+        <!-- Sección izquierda: Mazo y Descarte -->
+        <div class="seccion-izquierda">
+            <div class="zona">
+                <div id="mazo" onclick="robarCarta()"></div>
+            </div>
+            <div class="zona">
+                <div id="descarte-arriba" class="hueco-desc"></div>
+            </div>
         </div>
-        <div class="zona">
-            <div id="descarte-arriba" class="hueco-desc"></div>
-        </div>
-    </div>
 
-    <!-- Zona de pilas -->
-    <div class="pilas-container">
-        <div class="zona">
-            <div class="soltarEnPila" id="f0" onclick="soltarEnPila(0)">
-                <span class="palo-signo">♥</span>
+        <!-- Sección derecha: 4 Pilas de fundación -->
+        <div class="seccion-derecha">
+            <div class="zona">
+                <div class="soltarEnPila" id="f0" onclick="soltarEnPila(0)">
+                    <span class="palo-signo">♥</span>
+                </div>
             </div>
-        </div>
-        <div class="zona">
-            <div class="soltarEnPila" id="f1" onclick="soltarEnPila(1)">
-                <span class="palo-signo">♦</span>
+            <div class="zona">
+                <div class="soltarEnPila" id="f1" onclick="soltarEnPila(1)">
+                    <span class="palo-signo">♦</span>
+                </div>
             </div>
-        </div>
-        <div class="zona">
-            <div class="soltarEnPila" id="f2" onclick="soltarEnPila(2)">
-                <span class="palo-signo">♣</span>
+            <div class="zona">
+                <div class="soltarEnPila" id="f2" onclick="soltarEnPila(2)">
+                    <span class="palo-signo">♣</span>
+                </div>
             </div>
-        </div>
-        <div class="zona">
-            <div class="soltarEnPila" id="f3" onclick="soltarEnPila(3)">
-                <span class="palo-signo">♠</span>
+            <div class="zona">
+                <div class="soltarEnPila" id="f3" onclick="soltarEnPila(3)">
+                    <span class="palo-signo">♠</span>
+                </div>
             </div>
         </div>
     </div>

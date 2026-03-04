@@ -1,0 +1,185 @@
+================================================================================
+               EXPLICACIÓN DE LA LÓGICA DEL SOLITARIO POKEMON
+================================================================================
+
+RESUMEN DE CAMBIOS REALIZADOS:
+================================================================================
+
+1. REORGANIZACIÓN DEL LAYOUT (HTML)
+   - Se creó una fila superior completa (#fila-superior) que contiene:
+     * Sección izquierda: Mazo y Descarte
+     * Sección derecha: 4 Pilas de fundación (♥ ♦ ♣ ♠)
+   - Esta organización replica el diseño clásico del solitario tradicional
+
+2. ACTUALIZACIÓN DE ESTILOS (CSS)
+   - Se cambió #fila-sup por #fila-superior con diseño justify-space-between
+   - Se agregaron estilos para .seccion-izquierda y .seccion-derecha
+   - Se modificó .zona-pilas a .soltarEnPila para mayor claridad
+   - Se agregó el estilo .hueco-columna para columnas vacías
+   - Se mejoró .hueco-desc para el área de descarte
+
+3. CORRECCIONES DE FUNCIONALIDAD (JavaScript)
+   - Se corrigió el nombre de la función deshacerMovimiento() a devMov()
+   - Se corrigieron las funciones valorAnterior() y valorSiguiente()
+   - Se mejoró quitarSeleccion() para eliminar cartas del descarte
+   - Se corrigió la visualización de símbolos de palos en las pilas
+   - Se mejoró la función dibujar() para el descarte
+
+
+================================================================================
+                        LÓGICA DEL JUEGO - EXPLICACIÓN
+================================================================================
+
+ESTRUCTURA DE DATOS:
+--------------------------------------------------------------------------------
+El juego utiliza las siguientes estructuras principales:
+
+1. MAZO (mazo): 
+   - Array de cartas que aún no se han volteado
+   - Las cartas están boca abajo (visible: false)
+   - Al hacer clic en el mazo, se toma una carta y se pone en descarte
+
+2. DESCARTE (descarte):
+   - Array de cartas que se han volteado del mazo
+   - Solo la carta superior es visible y jugable
+   - Las cartas están boca arriba (visible: true)
+
+3. PILAS DE FUNDACIÓN (pilas):
+   - Array de 4 arrays, uno por cada palo (♥ ♦ ♣ ♠)
+   - Cada pila debe construirse desde el As (A) hasta el Rey (K)
+   - Las cartas deben ser del mismo palo
+   - Orden: A → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → J → Q → K
+
+4. COLUMNAS DEL TABLERO (columnas):
+   - Array de 7 arrays (7 columnas)
+   - Al inicio se reparten: 1 carta en col1, 2 en col2, ..., 7 en col7
+   - Solo la última carta de cada columna está visible al inicio
+   - Las cartas se apilan en orden descendente y colores alternos
+
+
+REGLAS DEL JUEGO:
+--------------------------------------------------------------------------------
+
+1. MOVIMIENTO A COLUMNAS:
+   - Una carta (o grupo de cartas) puede moverse a una columna si:
+     * La columna está vacía Y la carta a mover es un Rey (K)
+     * O la carta destino tiene un valor anterior Y color alterno
+   
+   Ejemplo: Un 6 rojo puede ir sobre un 7 negro
+            Un Rey puede ir en una columna vacía
+
+2. MOVIMIENTO A PILAS:
+   - Solo UNA carta puede moverse a la vez a las pilas
+   - Si la pila está vacía: solo se acepta un As (A)
+   - Si la pila tiene cartas: debe ser el mismo palo Y valor siguiente
+   
+   Ejemplo: Un 5♥ solo puede ir sobre un 4♥ en la pila de corazones
+
+3. COLORES ALTERNOS:
+   - Rojos: Corazones (c) y Diamantes (d)
+   - Negros: Espadas (e) y Tréboles (t)
+   - En las columnas se debe alternar: rojo sobre negro, negro sobre rojo
+
+
+FUNCIONES PRINCIPALES:
+--------------------------------------------------------------------------------
+
+1. nuevaPartida():
+   - Inicializa todas las estructuras de datos
+   - Baraja las cartas aleatoriamente
+   - Reparte las 7 columnas del tablero
+   - Voltea la última carta de cada columna
+
+2. robarCarta():
+   - Toma una carta del mazo y la pone en descarte
+   - Si el mazo está vacío, devuelve todo el descarte al mazo
+   - Guarda el estado en el historial para poder deshacer
+
+3. seleccionar(origen, qColumna, qCarta):
+   - Marca una carta o grupo de cartas como seleccionadas
+   - origen: 'descarte' o 'columna'
+   - qColumna: índice de la columna (0-6)
+   - qCarta: índice de la carta en la columna
+
+4. intentoMover(origenDestino, columnaDestino):
+   - Verifica si el movimiento es válido según las reglas
+   - Si es válido, mueve las cartas y suma puntos
+   - Voltea la carta oculta si queda al tope de una columna
+
+5. soltarEnPila(idx):
+   - Intenta mover la carta seleccionada a una pila de fundación
+   - Verifica que sea una sola carta
+   - Verifica que el palo y valor sean correctos
+   - Suma 15 puntos por carta en pila
+   - Verifica si se ganó el juego (4 pilas completas)
+
+6. cartasMover():
+   - Devuelve el array de cartas que se pueden mover
+   - Si es del descarte: solo la última carta
+   - Si es de columna: todas las cartas desde la seleccionada
+
+7. quitarSeleccion():
+   - Elimina las cartas de su origen después de moverlas
+   - Si queda una carta boca abajo al tope, la voltea
+   - Si es del descarte, elimina la carta del array
+
+8. dibujar():
+   - Actualiza la visualización de todo el juego
+   - Dibuja el mazo, descarte, pilas y columnas
+   - Marca las cartas seleccionadas visualmente
+   - Actualiza el contador de puntos
+
+
+SISTEMA DE PUNTUACIÓN:
+--------------------------------------------------------------------------------
+- Mover carta a columna: +5 puntos
+- Mover carta a pila: +15 puntos
+- Devolver descarte al mazo: -100 puntos
+- Objetivo: Maximizar puntos completando el juego
+
+
+SISTEMA DE DESHACER:
+--------------------------------------------------------------------------------
+- Se guarda el estado completo antes de cada movimiento
+- Historial limitado a 50 movimientos
+- Al deshacer, se restaura el estado anterior completo
+
+
+CONDICIÓN DE VICTORIA:
+--------------------------------------------------------------------------------
+El juego se gana cuando las 4 pilas tienen 13 cartas cada una
+(todas las cartas del As al Rey de cada palo)
+
+
+FLUJO DE JUEGO TÍPICO:
+--------------------------------------------------------------------------------
+1. Inicia nueva partida → se reparten las cartas
+2. Jugador mueve cartas visibles entre columnas
+3. Jugador voltea cartas del mazo al descarte
+4. Jugador mueve cartas del descarte a columnas o pilas
+5. Al descubrir todas las cartas de una columna, quedan visibles
+6. Al mover todas las cartas a las 4 pilas → ¡VICTORIA!
+
+
+ARCHIVOS DEL PROYECTO:
+--------------------------------------------------------------------------------
+- Solitario.html: Estructura HTML del juego
+- Style.css: Estilos visuales y diseño responsivo
+- script.js: Lógica del juego y manejo de eventos
+- Imagenes/Imagenes/: Carpeta con las imágenes de las cartas
+  * Formato: valor-palo.jpg (ej: A-c.jpg, 10-e.jpg)
+  * DorsoCarta.jpg: Imagen del reverso de las cartas
+
+
+CARACTERÍSTICAS TÉCNICAS:
+--------------------------------------------------------------------------------
+- Uso de flexbox para layout responsivo
+- Cartas con posición absoluta para apilar
+- Sistema de eventos onclick para interactividad
+- Animaciones CSS (transitions) para efectos suaves
+- Validación de movimientos según reglas del solitario
+- Sistema de historial para deshacer movimientos
+
+================================================================================
+                              FIN DE EXPLICACIÓN
+================================================================================

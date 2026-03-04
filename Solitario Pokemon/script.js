@@ -86,10 +86,10 @@ dibujar();
 function seleccionarDescarte(){
     if (descarte.length === 0) return;
     if (seleccion && seleccion.origen === 'descarte') {
-    seleccion = null;
+        seleccion = null;
     } else {
-    if (intentoMover('columna', -1, -1, true)) return;
-    seleccion = {origen: 'descarte', qColumna: -1, qCarta:-1};
+        if (intentoMover('columna', -1, -1, true)) return;
+        seleccion = {origen: 'descarte', qColumna: -1, qCarta:-1};
     }
     dibujar();
 }
@@ -112,6 +112,7 @@ function cartasMover(){
 function quitarSeleccion(){
     if (!seleccion) return;
     if (seleccion.origen === 'descarte') {
+        descarte.pop();
     } else if (seleccion.origen === 'columna') {
         columnas[seleccion.qColumna] = columnas[seleccion.qColumna].slice(0, seleccion.qCarta);
         const col = columnas [seleccion.qColumna];
@@ -126,11 +127,11 @@ function coloresAlternos(p1, p2){
 }
 
 function valorAnterior(v1, v2){
-    return valores.indexOf(v1) === valores.indexOf(v2);
+    return valores.indexOf(v1) === valores.indexOf(v2) - 1;
 }
 
 function valorSiguiente(v1, v2){
-    return valores.indexOf(v1) === valores.indexOf(v2);
+    return valores.indexOf(v1) === valores.indexOf(v2) + 1;
 }
 
 
@@ -218,17 +219,19 @@ function dibujar(){
 
     const elDescarte = document.getElementById('descarte-arriba');
     elDescarte.innerHTML = '';
-    elDescarte.className = '';
+    elDescarte.className = 'hueco-desc';
     if (descarte.length > 0) {
         const carta = descarte[descarte.length - 1];
         const esSel = seleccion && seleccion.origen === 'descarte';
-        elDescarte.classList.add(esSel ? 'seleccionada' : '');
+        elDescarte.classList.add('carta');
+        if(esSel) elDescarte.classList.add('seleccionada');
         elDescarte.innerHTML = `<img class="carta-img" src="${imgCarta(carta)}" alt="${carta.valor} de ${carta.palo}">`;
         elDescarte.onclick = seleccionarDescarte;
     } else {
         elDescarte.onclick = null;
     }
     const paloSim = {e: '♠', c: '♥', d: '♦', t: '♣'};
+    const palosOrden = ['c', 'd', 't', 'e'];
     for (let i = 0; i < 4; i++){
         const elPila = document.getElementById('f' + i);
         const pila = pilas[i];
@@ -237,7 +240,7 @@ function dibujar(){
             const arriba = pila[pila.length - 1];
             elPila.innerHTML = `<img class="carta-img" src="${imgCarta(arriba)}" alt="${arriba.valor}-${arriba.palo}">`;
         }else{
-            elPila.innerHTML = `<span class="palo-signo">${paloSim[['c', 'd', 't', 'e'[i]]]}</span>`;
+            elPila.innerHTML = `<span class="palo-signo">${paloSim[palosOrden[i]]}</span>`;
         }
     }
 
