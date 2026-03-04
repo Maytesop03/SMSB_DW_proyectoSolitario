@@ -1,0 +1,281 @@
+
+/*Estilos para el juego, se declaran para facilitar poner
+los coloroses y diseño mas adelante, se usan variables para los colores*/
+:root {
+    --mesa: #851c1c;
+    --fondo: #531313;
+    --titulo: #ffffff;
+    --texti: #ffffff;
+    --sombra: rgba(0,0,0,0.5);
+}
+/*Se limpia el lienzo y se vuelve para evitar interrupciones en el diseño*/
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+/*Fondo de mesa*/
+body{
+    background: var(--fondo);
+    /*En esta parte se agrega un degradado para el fondo*/
+    background-image: linear-gradient(to bottom, #ff0000, #000, #ffffff);
+    font-family: sans-serif;
+    /*En la siguiente linea se declara que los cambios siempre esten en toda 
+    la pantalla*/
+    min-height: 100vh;
+    /*Se limpia el margen para evitar interrupciones en el diseño*/
+    margin: 0;
+
+    /* se le da espacio extra abajo para que se vea alto */
+     padding-bottom: 30px;
+     /*Esta linea ayuda que a la hora de seleccionar algun elemento este no se seleccione
+     (se ponga en azul al dar doble click)*/
+    user-select: none;
+}
+
+/*estilo del encabezado*/
+header {
+    /*Heramienta para que los elementos se alineen solos*/
+    display: flex;
+
+    /*Esta linea alinea los elementos en el centro del encabezado*/
+    align-items: center;
+
+    /*Se le da un espacio entre los elementos del encabezado*/
+    justify-content: space-between;
+
+    /*Esta linea especifica el espacio que deja a los elementos para que no toquen los bordes*/
+    padding: 14px 24px;
+
+    /*Diuja una linea debajo del encabezado*/
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+
+    /*Da un diseño transparente para dejar ver el fondo*/
+    background: rgba(0,0,0,0.25);
+  }
+  
+  /*Estilo del título*/
+h1 {
+    font-family: serif;
+    color: var(--titulo);
+    /*Se agrega un efecto de sombra al texto h1*/
+    text-shadow: 2px 2px 4px var(--sombra);
+    /*Se le da un tamaño grande para que resalte*/
+    font-size: 36px;
+}   
+
+
+.controles-encabezado {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.caja-puntuacion{
+    color: var(--texti);
+    font-size: 13px;
+    /*Le agrega al texto una separacion de un pixel*/
+    letter-spacing: 1px;
+
+    /*Cnvertirá todo el texto a mayusculas*/
+    text-transform: uppercase;
+
+    /*Convertirá el texto mas transparente*/
+    opacity: 0.85;
+}
+
+.caja-puntuacion span {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--titulo);
+    margin-left: 6px;
+}
+
+button{
+    background: linear-gradient(135deg, var(--titulo), #832929);
+    color: #1a0f00;
+
+    /*Sirve para crear bordes redondeados*/
+    border-radius: 4px;
+
+    /*Elimina el borde predeterminado del botón*/
+    border: none;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    /*Se us apara cambiar el cursor al pasar sobre el botón o acercarse a el*/
+    cursor: pointer;
+
+    /*Le agrega una sombra al botón*/
+    box-shadow: 0 2px 8px var(--sombra);
+
+    /*Le agrega una trancision para que se vea mas "suave" y el movimiento o animación no sea brusca*/
+    transition: filter 0.15s, transform 0.1s;
+    }
+    /*Agrega un efecto de brillo al pasar el mouse sobre el botón*/
+button:hover {filter: brightness(1.1); transform: translateY(-2px);}
+
+    /*Agrega un efecto de brillo al pasar el mouse sobre el botón (filter: brightness(1.1);)*/
+    /*El botón sube 2 píxeles, como si flotara más (transform: translateY(-2px);) */
+    /* Al hacer clic vuelve a bajar (efecto al darle clic) */
+button:active {
+    transform: translateY(1px);
+    }
+
+#mensaje-vic{
+    text-align: center;
+    color: var(--titulo);
+    font-size: serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+
+    /*Mantiene una altura flexible, no como si solo pusiera height(se expande)*/
+    min-height: 40px;
+
+    padding: 40px;
+    text-shadow: 0 0  20px rgba(129, 15, 0, 0.8);
+}
+
+#fila-sup{
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 10px 8px;
+
+    /*Esta linea permite que el elemento se ajuste a la pantalla si es muy pequeño*/
+    flex-wrap: wrap;
+
+}
+
+.zona{
+    width: 80px;
+}
+
+.carta{
+    width: 78px;
+    height: 108px;
+    border-radius: 7px;
+
+   /*Esta linea nos permite encimar y mover las cartas a coordenadas especificas*/ 
+    position: absolute;
+
+    cursor: pointer;
+    box-shadow: 2px 3px 10px var(--sombra);
+    transition: box-shadow 0.15s, transform 0.1s;
+
+    /*Esto permite que las cartas no se salgan del margen marcado al inicio*/
+    overflow: hidden;
+
+    /*Esta linea permite ponerle un brillo al borde de las
+    cartas para que se diferencien de las de abajo*/
+    border: 1px solid rgba(255, 166, 0, 0.15);
+
+}
+     /* Al pasar el mouse encima, la sombra se hace más grande */
+.carta:hover { box-shadow: 3px 5px 18px rgba(0,0,0,0.7); }
+
+.carta-img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 6px;
+
+    /*el cursor pasa desapercivido*/
+     pointer-events: none;
+}
+
+.carta-dorso img { border-radius: 6px; }
+
+.carta.seleccionada {
+    box-shadow: 0 0 0 3px var(--gold), 0 6px 20px rgba(0,0,0,0.7);
+    transform: translateY(-4px);
+  }
+
+#mazo, #descarte{
+    width: 78px;
+    height: 108px;
+    position: relative;
+
+}
+
+#mazo, #descarte-top{
+     width: 78px;
+    height: 108px;
+    border-radius: 7px;
+    cursor: pointer;
+    overflow: hidden;
+    border: 1px solid rgba(255, 83, 83, 0.2);
+    box-shadow: 2px 3px 10px var(--sombra);
+    display: flex; align-items: center; justify-content: center;
+
+}
+
+#mazo-vacio{
+       border: 2px dashed rgba(201, 122, 76, 0.4);
+       background: rgba(0,0,0,0.2);
+       color: var(--titulo);
+       font-size: 30px;
+       cursor: pointer;
+}
+
+/*Zona donde se hacen las pilas de cartas de la A al Rey*/
+.zona-pilas{
+    width: 78px;
+    height: 108px;
+    border: 2px dashed rgba(201, 80, 76, 0.4);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    cursor: pointer;
+}
+
+/*zona vacia para poner las cartas*/
+.zona-pilas .palo-sign{
+    font-size: 28px;
+    opacity: 0.25;
+}
+
+/*cuando ya haya una carta que ocupe todo el espacio asignado*/
+.zona-pilas .carta-arriba{
+    width: 100%; height: 100%;
+    border-radius: 7px;
+    overflow: hidden;
+
+    /**Esta linea permite que las cartas no se salgan del margen marcado al inicio*/
+    position: absolute; top: 0; left: 0;
+
+}
+
+.zona-pilas .carta-funda img{
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.descarte-vacio{
+    width: 78px;
+    height: 108px;
+    border: 2px dashed #fd4a4a26;
+    border-radius: 7px;
+}
+
+#tablero{
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    padding: 20px 10px;
+    flex-wrap: nowrap;
+
+}
+
+.columna{
+    position: relative;
+    width: 80px;
+    min-height: 130px;
+
+    /*esta linea permite que las imagenes no se deformen a la hora de un cambio de pantalla*/
+    flex-shrink: 0;
+}
+

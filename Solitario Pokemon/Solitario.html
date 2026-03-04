@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solitario</title>
+    <link rel="stylesheet" href="Style.css">
+
+    <!-- fijamos la carpeta de imágenes -->
+    <script>
+      // apunta al directorio real donde están los JPG/PNG
+      const CARPETA   = 'Imagenes/Imagenes/';
+      const IMG_DORSO = CARPETA + 'DorsoCarta.jpg';
+    </script>
+    
+</head>
+<body>
+    <header>
+        <h1>♠Solitario Pokemon♠</h1>
+        <div class="controles-encabezado">
+            <div class="caja-puntuacion">Puntos<span id="contadorValor">0</span></div>
+            <button onclick="deshacerMovimiento()">↩ Deshacer</button>
+            <button onclick="nuevaPartida()">Nueva Partida</button>
+        </div>
+    </header>
+
+    <div id="mensaje"></div>
+
+    <!-- Fila superior: mazo y descarte -->
+    <div id="fila-sup">
+        <div class="zona">
+            <div id="mazo" onclick="robarCarta()"></div>
+        </div>
+        <div class="zona">
+            <div id="descarte-arriba" class="hueco-desc"></div>
+        </div>
+    </div>
+
+    <!-- Zona de pilas -->
+    <div class="pilas-container">
+        <div class="zona">
+            <div class="soltarEnPila" id="f0" onclick="soltarEnPila(0)">
+                <span class="palo-signo">♥</span>
+            </div>
+        </div>
+        <div class="zona">
+            <div class="soltarEnPila" id="f1" onclick="soltarEnPila(1)">
+                <span class="palo-signo">♦</span>
+            </div>
+        </div>
+        <div class="zona">
+            <div class="soltarEnPila" id="f2" onclick="soltarEnPila(2)">
+                <span class="palo-signo">♣</span>
+            </div>
+        </div>
+        <div class="zona">
+            <div class="soltarEnPila" id="f3" onclick="soltarEnPila(3)">
+                <span class="palo-signo">♠</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Área de las 7 columnas del tablero -->
+    <div id="tablero" class="tablero-container">
+        <!-- Aquí irán las 7 columnas generadas por JavaScript -->
+    </div>
+
+    <script src="script.js"></script> <!-- usa las constantes anteriores -->
+</body>
+</html>
